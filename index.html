@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bella Flora – Hoa Tươi Phong Cách Châu Âu</title>
+<meta name="description" content="Chuyên hoa Châu Âu – hoa tặng, hoa lễ, hoa vải, hoa viếng. Giao hàng trong 3 giờ."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#FAF7F2;--ivory:#F5F0E8;--blush:#E8C4B0;--rose:#C97D6E;--sage:#8A9B80;--espresso:#2C1F1A;--bark:#4A3728;--warm-gray:#9E948A;--gold:#C9A96E;--white:#fff;--font-d:'Cormorant Garamond',serif;--font-b:'DM Sans',sans-serif;--tr:all .4s cubic-bezier(.25,.46,.45,.94);--sh:0 4px 30px rgba(44,31,26,.08);--shm:0 8px 50px rgba(44,31,26,.12);--shl:0 20px 80px rgba(44,31,26,.18)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-b);background:var(--cream);color:var(--espresso);line-height:1.6;overflow-x:hidden}img{display:block;width:100%;object-fit:cover}a{text-decoration:none;color:inherit}ul{list-style:none}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.tag{display:inline-block;background:var(--rose);color:var(--white);font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:2px}.tag.sage{background:var(--sage)}.tag.gold{background:var(--gold);color:var(--espresso)}
+.section-label{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--espresso);color:var(--cream);font-family:var(--font-b);font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:14px 32px;border:none;cursor:pointer;transition:var(--tr);position:relative;overflow:hidden}.btn-primary::after{content:'';position:absolute;inset:0;background:var(--rose);transform:translateX(-100%);transition:var(--tr);z-index:0}.btn-primary:hover::after{transform:translateX(0)}.btn-primary span{position:relative;z-index:1}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--espresso);color:var(--espresso);font-family:var(--font-b);font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:11px 26px;cursor:pointer;transition:var(--tr);background:transparent}.btn-outline:hover{background:var(--espresso);color:var(--cream)}
+/* ANNOUNCEMENT */
+.announcement{background:var(--espresso);color:var(--cream);text-align:center;padding:10px 24px;font-size:12px;letter-spacing:1.5px}.announcement span{color:var(--gold)}
+/* NAV */
+.nav{position:sticky;top:0;z-index:1000;background:rgba(250,247,242,.96);backdrop-filter:blur(20px);border-bottom:1px solid rgba(44,31,26,.08);transition:var(--tr)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1280px;margin:0 auto}
+.nav-logo{font-family:var(--font-d);font-size:24px;font-weight:400;letter-spacing:1px;color:var(--espresso);line-height:1.1}.nav-logo em{font-style:italic;color:var(--rose)}
+.nav-links{display:flex;align-items:center;gap:36px}.nav-links a{font-size:12px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:var(--bark);transition:color .3s;position:relative}.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--rose);transition:width .3s}.nav-links a:hover,.nav-links a.active{color:var(--rose)}.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-phone{font-size:12px;font-weight:500;color:var(--espresso);display:flex;align-items:center;gap:6px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}.hamburger span{width:24px;height:1.5px;background:var(--espresso);display:block}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:2000;flex-direction:column;align-items:center;justify-content:center;gap:32px}.mobile-menu.open{display:flex}.mobile-menu a{font-family:var(--font-d);font-size:32px;font-weight:300;color:var(--espresso)}.mobile-close{position:absolute;top:24px;right:24px;font-size:28px;cursor:pointer;color:var(--espresso);background:none;border:none;font-family:var(--font-d)}
+/* HERO */
+.hero{min-height:92vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-text-side{display:flex;flex-direction:column;justify-content:center;padding:80px 60px 80px 80px}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:24px;display:flex;align-items:center;gap:12px}.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--rose)}
+.hero h1{font-family:var(--font-d);font-size:clamp(52px,6vw,84px);font-weight:300;line-height:1.05;color:var(--espresso);margin-bottom:28px;letter-spacing:-.5px}.hero h1 em{font-style:italic;color:var(--rose)}
+.hero-desc{font-size:15px;color:var(--warm-gray);line-height:1.8;max-width:400px;margin-bottom:44px;font-weight:300}
+.hero-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-delivery{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:500;display:flex;align-items:center;gap:6px;margin-top:32px}.hero-delivery::before{content:'';width:6px;height:6px;background:var(--sage);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-image-side{position:relative;overflow:hidden}.hero-image-side img{width:100%;height:100%;object-fit:cover;transition:transform 8s ease}.hero-image-side:hover img{transform:scale(1.04)}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(250,247,242,.2) 0%,transparent 50%)}
+.hero-badge{position:absolute;bottom:40px;left:-20px;background:var(--white);padding:20px 28px;box-shadow:var(--shm);border-left:3px solid var(--rose)}.hero-badge .num{font-family:var(--font-d);font-size:36px;font-weight:300;color:var(--espresso);line-height:1}.hero-badge .txt{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--warm-gray);margin-top:4px}
+.hero-float{position:absolute;top:40px;right:40px;background:var(--rose);color:var(--white);padding:16px 20px;text-align:center;animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-float .num{font-family:var(--font-d);font-size:28px;font-weight:300;line-height:1}.hero-float .lbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+/* MARQUEE */
+.marquee-wrap{background:var(--espresso);padding:16px 0;overflow:hidden}.marquee-track{display:flex;animation:marquee 25s linear infinite;white-space:nowrap}.marquee-item{display:inline-flex;align-items:center;gap:20px;padding:0 40px;font-family:var(--font-d);font-size:16px;font-style:italic;font-weight:300;color:var(--cream);letter-spacing:1px;flex-shrink:0}.marquee-dot{width:5px;height:5px;background:var(--rose);border-radius:50%;flex-shrink:0}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+/* CATEGORIES */
+.categories{padding:100px 0 80px}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px}
+.section-title{font-family:var(--font-d);font-size:clamp(36px,4vw,52px);font-weight:300;color:var(--espresso);line-height:1.1;letter-spacing:-.3px}.section-title em{font-style:italic;color:var(--rose)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cat-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:var(--ivory);display:block}.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}.cat-card:hover img{transform:scale(1.08)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,31,26,.75) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px}
+.cat-name{font-family:var(--font-d);font-size:24px;font-weight:400;color:var(--white);line-height:1.2;margin-bottom:6px}.cat-count{font-size:11px;color:rgba(255,255,255,.65);letter-spacing:1.5px;text-transform:uppercase}
+.cat-arrow{position:absolute;bottom:28px;right:24px;width:36px;height:36px;border:1.5px solid rgba(255,255,255,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);opacity:0;transform:translateY(10px);transition:var(--tr)}.cat-card:hover .cat-arrow{opacity:1;transform:translateY(0)}
+/* PRODUCTS */
+.products{padding:80px 0}.products.alt{background:var(--ivory)}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:52px}
+.product-card{cursor:pointer}
+.product-img-wrap{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--ivory);margin-bottom:16px}.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}.product-card:hover .product-img-wrap img{transform:scale(1.07)}
+.product-badge{position:absolute;top:14px;left:14px;z-index:2}
+.product-actions{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(to top,rgba(44,31,26,.85) 0%,transparent 100%);display:flex;gap:8px;transform:translateY(100%);transition:transform .4s cubic-bezier(.25,.46,.45,.94)}.product-card:hover .product-actions{transform:translateY(0)}
+.product-action-btn{flex:1;background:var(--cream);color:var(--espresso);border:none;padding:10px;font-family:var(--font-b);font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr)}.product-action-btn:hover{background:var(--rose);color:var(--white)}.product-action-btn.outline{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:var(--white);flex:0 0 auto;padding:10px 14px}.product-action-btn.outline:hover{background:var(--white);color:var(--espresso)}
+.product-name{font-family:var(--font-d);font-size:20px;font-weight:400;color:var(--espresso);margin-bottom:6px}
+.product-subtitle{font-size:12px;color:var(--warm-gray);margin-bottom:10px}
+.product-price{display:flex;align-items:center;gap:10px}.product-price .current{font-family:var(--font-d);font-size:22px;font-weight:400;color:var(--espresso)}.product-price .original{font-size:14px;color:var(--warm-gray);text-decoration:line-through}
+/* PROMO */
+.promo-banner{background:var(--espresso);overflow:hidden;position:relative;min-height:360px;display:flex;align-items:center}
+.promo-bg{position:absolute;inset:0;opacity:.15;background-image:url('images/hoa-tang/1.png');background-size:cover;background-position:center}
+.promo-content{position:relative;z-index:2;text-align:center;width:100%;padding:80px 24px}
+.promo-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500}
+.promo-title{font-family:var(--font-d);font-size:clamp(40px,5vw,68px);font-weight:300;color:var(--cream);line-height:1.1;margin-bottom:16px}.promo-title em{font-style:italic;color:var(--gold)}
+.promo-sub{font-size:15px;color:rgba(250,247,242,.65);margin-bottom:40px;font-weight:300;max-width:480px;margin-left:auto;margin-right:auto}
+.promo-cta{display:inline-flex;align-items:center;gap:10px;background:var(--rose);color:var(--white);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:16px 40px;border:none;cursor:pointer;transition:var(--tr)}.promo-cta:hover{background:var(--gold);color:var(--espresso)}
+.promo-deco{position:absolute;font-family:var(--font-d);font-size:200px;font-weight:300;font-style:italic;color:rgba(255,255,255,.03);letter-spacing:-8px;pointer-events:none;user-select:none}.promo-deco.left{left:-30px;bottom:-40px}.promo-deco.right{right:-30px;top:-40px}
+/* TESTIMONIALS */
+.testimonials{padding:100px 0}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.testimonial-card{background:var(--white);padding:36px 32px;box-shadow:var(--sh);transition:var(--tr);position:relative;overflow:hidden}.testimonial-card::before{content:'\201C';font-family:var(--font-d);font-size:120px;color:var(--blush);position:absolute;top:-20px;left:20px;line-height:1;font-style:italic;z-index:0;opacity:.5}.testimonial-card:hover{transform:translateY(-6px);box-shadow:var(--shm)}
+.stars{display:flex;gap:3px;margin-bottom:20px;position:relative;z-index:1}.stars span{color:var(--gold);font-size:14px}
+.testimonial-text{font-family:var(--font-d);font-size:18px;font-weight:300;font-style:italic;color:var(--bark);line-height:1.6;margin-bottom:24px;position:relative;z-index:1}
+.testimonial-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--blush);margin-right:14px;flex-shrink:0}
+.testimonial-author{display:flex;align-items:center;position:relative;z-index:1}.author-info .name{font-weight:500;font-size:14px;color:var(--espresso)}.author-info .product{font-size:11px;color:var(--rose);letter-spacing:.5px;margin-top:2px}
+/* ABOUT */
+.about{padding:100px 0;background:var(--ivory);overflow:hidden}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-img-stack{position:relative;padding-bottom:60px}
+.about-img-main{aspect-ratio:4/5;overflow:hidden;box-shadow:var(--shl)}.about-img-main img{width:100%;height:100%;object-fit:cover}
+.about-img-second{position:absolute;width:55%;bottom:0;right:-30px;aspect-ratio:1;overflow:hidden;border:6px solid var(--ivory);box-shadow:var(--shm)}.about-img-second img{width:100%;height:100%;object-fit:cover}
+.about-since{position:absolute;top:30px;right:-24px;background:var(--rose);color:var(--white);padding:20px 24px;text-align:center}.about-since .year{font-family:var(--font-d);font-size:32px;font-weight:300;line-height:1}.about-since .since{font-size:9px;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin-top:4px}
+.about-text h2{font-family:var(--font-d);font-size:clamp(36px,4vw,52px);font-weight:300;color:var(--espresso);line-height:1.15;margin-bottom:28px}.about-text h2 em{font-style:italic;color:var(--rose)}.about-text p{font-size:15px;color:var(--warm-gray);line-height:1.9;margin-bottom:20px;font-weight:300}
+.about-stats{display:flex;gap:40px;margin-top:44px;padding-top:36px;border-top:1px solid rgba(44,31,26,.1)}.stat .num{font-family:var(--font-d);font-size:40px;font-weight:300;color:var(--espresso);line-height:1}.stat .label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--warm-gray);margin-top:6px}
+/* HOW */
+.how{padding:100px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;position:relative}.steps::after{content:'';position:absolute;top:60px;left:calc(16.67% + 24px);right:calc(16.67% + 24px);height:1px;background:linear-gradient(to right,var(--blush),var(--rose),var(--blush))}
+.step{text-align:center;padding:0 40px}.step-number{width:80px;height:80px;border:1.5px solid var(--blush);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;position:relative;z-index:2;background:var(--cream);transition:var(--tr)}.step:hover .step-number{border-color:var(--rose);background:var(--rose)}.step-number span{font-family:var(--font-d);font-size:28px;font-weight:300;color:var(--rose);transition:color .3s}.step:hover .step-number span{color:var(--white)}.step h3{font-family:var(--font-d);font-size:24px;font-weight:400;color:var(--espresso);margin-bottom:14px}.step p{font-size:14px;color:var(--warm-gray);line-height:1.8;font-weight:300}
+/* FOOTER */
+.footer{background:var(--espresso);color:var(--cream);padding:80px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(250,247,242,.1)}
+.footer-brand .logo{font-family:var(--font-d);font-size:28px;font-weight:400;color:var(--cream);letter-spacing:1px;margin-bottom:20px}.footer-brand .logo em{font-style:italic;color:var(--rose)}.footer-brand p{font-size:13px;color:rgba(250,247,242,.5);line-height:1.8;font-weight:300;margin-bottom:28px}
+.footer-contact-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:rgba(250,247,242,.65);margin-bottom:14px;font-weight:300}.footer-contact-item svg{color:var(--rose);flex-shrink:0;margin-top:2px}
+.footer-col h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:24px;font-weight:500}.footer-col ul li{margin-bottom:12px}.footer-col ul a{font-size:13px;color:rgba(250,247,242,.55);transition:color .3s;font-weight:300}.footer-col ul a:hover{color:var(--cream)}
+.social-links{display:flex;gap:12px;margin-top:8px}.social-link{width:36px;height:36px;border:1px solid rgba(250,247,242,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(250,247,242,.5);transition:var(--tr);cursor:pointer}.social-link:hover{border-color:var(--rose);background:var(--rose);color:var(--white)}
+.footer-bottom{padding:28px 0;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(250,247,242,.35)}.footer-bottom a{color:rgba(250,247,242,.35);transition:color .3s}.footer-bottom a:hover{color:var(--rose)}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}.reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(44,31,26,.6);z-index:3000;backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px}.modal-overlay.open{display:flex}
+.modal{background:var(--cream);max-width:560px;width:100%;padding:48px;position:relative;max-height:90vh;overflow-y:auto;animation:modalIn .4s cubic-bezier(.25,.46,.45,.94)}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-close{position:absolute;top:20px;right:24px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--warm-gray);font-family:var(--font-d);line-height:1;transition:color .3s}.modal-close:hover{color:var(--rose)}
+.modal h2{font-family:var(--font-d);font-size:32px;font-weight:300;color:var(--espresso);margin-bottom:8px}.modal h2 em{font-style:italic;color:var(--rose)}
+.modal-product-name{font-size:13px;color:var(--warm-gray);margin-bottom:28px}
+.modal-img{width:100%;height:240px;object-fit:cover;margin-bottom:28px}
+.modal-price-row{display:flex;align-items:center;gap:14px;margin-bottom:28px}.modal-price{font-family:var(--font-d);font-size:32px;font-weight:300;color:var(--espresso)}.modal-price-old{font-size:16px;color:var(--warm-gray);text-decoration:line-through}
+.form-group{margin-bottom:18px}.form-group label{display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--warm-gray);margin-bottom:8px;font-weight:500}.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid rgba(44,31,26,.15);background:var(--white);font-family:var(--font-b);font-size:14px;color:var(--espresso);outline:none;transition:border-color .3s;appearance:none;border-radius:0}.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rose)}.form-group textarea{resize:vertical;min-height:80px}
+.form-submit{width:100%;background:var(--espresso);color:var(--cream);border:none;padding:16px;font-family:var(--font-b);font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:var(--tr);margin-top:8px}.form-submit:hover{background:var(--rose)}.form-note{font-size:12px;color:var(--warm-gray);text-align:center;margin-top:14px;font-weight:300}
+/* TOAST */
+.toast{position:fixed;bottom:32px;right:32px;background:var(--espresso);color:var(--cream);padding:16px 24px;font-size:13px;z-index:9999;opacity:0;transform:translateY(20px);transition:all .4s;border-left:3px solid var(--rose);max-width:320px}.toast.show{opacity:1;transform:translateY(0)}
+/* ZALO */
+.zalo-float{position:fixed;bottom:32px;left:32px;width:52px;height:52px;background:#0068FF;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,104,255,.4);z-index:900;cursor:pointer;transition:transform .3s;text-decoration:none}.zalo-float:hover{transform:scale(1.1)}.zalo-float svg{width:28px;height:28px;fill:white}
+/* RESPONSIVE */
+@media(max-width:1024px){.cat-grid{grid-template-columns:repeat(2,1fr)}.products-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr;gap:40px}.about-inner{gap:50px}}
+@media(max-width:768px){.nav-links,.nav-phone{display:none}.hamburger{display:flex}.hero{grid-template-columns:1fr;min-height:auto}.hero-image-side{height:55vw;min-height:300px}.hero-text-side{padding:60px 24px}.hero-badge{display:none}.steps{grid-template-columns:1fr}.steps::after{display:none}.about-inner{grid-template-columns:1fr}.about-img-second{display:none}.about-since{right:0}.testimonials-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column;gap:12px;text-align:center}.section-header{flex-direction:column;align-items:flex-start;gap:16px}.hero-float{top:16px;right:16px;padding:10px 14px}.about-stats{gap:24px}}
+@media(max-width:480px){.products-grid{grid-template-columns:repeat(2,1fr);gap:12px}.cat-grid{gap:10px}.hero h1{font-size:42px}.modal{padding:28px 20px}.hero-actions{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="announcement">✦ Ưu đãi – <span>Miễn phí giao hoa</span> cho đơn đầu · Nhập mã <span>HOAAU20</span> ✦ Giao trong 3 giờ ✦</div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Bella<br><em>Flora</em></a>
+    <div class="nav-links">
+      <a href="hoa-tang.html">Hoa Tặng</a>
+      <a href="hoa-le.html">Hoa Lễ</a>
+      <a href="hoa-vai.html">Hoa Vải</a>
+      <a href="hoa-vieng.html">Hoa Viếng</a>
+      <a href="#" onclick="openOrder('Tư vấn')">Đặt Hoa</a>
+    </div>
+    <div class="nav-phone"><svg width="14" height="14" fill="none" stroke="var(--rose)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 5.18 2 2 0 015.09 3h3.12a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L9.91 10.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 17.92z"/></svg><a href="tel:0923317539">092 331 7539</a></div>
+    <div class="hamburger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobile()">✕</button>
+  <a href="hoa-tang.html" onclick="toggleMobile()">Hoa Tặng</a>
+  <a href="hoa-le.html" onclick="toggleMobile()">Hoa Lễ</a>
+  <a href="hoa-vai.html" onclick="toggleMobile()">Hoa Vải</a>
+  <a href="hoa-vieng.html" onclick="toggleMobile()">Hoa Viếng</a>
+  <a href="#" onclick="openOrder('Tư vấn');toggleMobile()">Đặt Hoa</a>
+  <a href="tel:0923317539">📞 092 331 7539</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text-side">
+    <div class="hero-eyebrow">Hoa Châu Âu Thuần Túy</div>
+    <h1>Hoa <em>Tươi</em><br>Từ Tâm<br>Hồn</h1>
+    <p class="hero-desc">Chuyên cung cấp Bella phong cách tinh tế – hoa tặng, hoa lễ, hoa vải, hoa viếng. Mỗi bó hoa là một tác phẩm được tạo ra từ tình yêu và sự tỉ mỉ.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="hoa-tang.html"><span>Khám Phá Hoa</span></a>
+      <a class="btn-outline" href="hoa-le.html">Hoa Lễ & Sự Kiện</a>
+    </div>
+    <div class="hero-delivery">Giao hàng trong 3 giờ toàn thành phố</div>
+  </div>
+  <div class="hero-image-side">
+    <img src="images/hoa-tang/1.png" alt="Bella tươi đẹp"/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-badge"><div class="num">500+</div><div class="txt">Khách hàng hài lòng</div></div>
+    <div class="hero-float"><div class="num">20%</div><div class="lbl">Ưu đãi<br>đơn đầu</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap"><div class="marquee-track">
+  <div class="marquee-item"><span>Hoa Hồng Âu</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Vải Handmade</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Lễ Tang</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Khai Trương</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Cưới</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Sinh Nhật</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Tulip Hà Lan</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Peony</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Hồng Âu</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Vải Handmade</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Khai Trương</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Cưới</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Sinh Nhật</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Tulip Hà Lan</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Peony</span><span class="marquee-dot"></span></div>
+  <div class="marquee-item"><span>Hoa Lễ Tang</span><span class="marquee-dot"></span></div>
+</div></div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="container">
+    <div class="section-header reveal">
+      <div><p class="section-label">Danh Mục</p><h2 class="section-title">Hoa Cho Mọi<br><em>Dịp Đặc Biệt</em></h2></div>
+      <a class="btn-outline" href="hoa-tang.html">Xem Tất Cả</a>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card reveal reveal-delay-1" href="hoa-tang.html">
+        <img src="images/hoa-tang/8.png" alt="Hoa Tặng" loading="lazy"/>
+        <div class="cat-overlay"><div class="cat-name">Hoa Tặng</div><div class="cat-count">Sinh nhật · Kỷ niệm</div><div class="cat-arrow">→</div></div>
+      </a>
+      <a class="cat-card reveal reveal-delay-2" href="hoa-le.html">
+        <img src="images/hoa-le/1.png" alt="Hoa Lễ" loading="lazy"/>
+        <div class="cat-overlay"><div class="cat-name">Hoa Lễ</div><div class="cat-count">Cưới · Khai trương</div><div class="cat-arrow">→</div></div>
+      </a>
+      <a class="cat-card reveal reveal-delay-3" href="hoa-vai.html">
+        <img src="images/hoa-vai/1.png" alt="Hoa Vải" loading="lazy"/>
+        <div class="cat-overlay"><div class="cat-name">Hoa Vải</div><div class="cat-count">Handmade · Trang trí</div><div class="cat-arrow">→</div></div>
+      </a>
+      <a class="cat-card reveal reveal-delay-4" href="hoa-vieng.html">
+        <img src="images/hoa-vieng/1.png" alt="Hoa Viếng" loading="lazy"/>
+        <div class="cat-overlay"><div class="cat-name">Hoa Viếng</div><div class="cat-count">Vòng hoa · Tang lễ</div><div class="cat-arrow">→</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS FEATURED -->
+<section class="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <div><p class="section-label">Nổi Bật</p><h2 class="section-title">Được Yêu<br><em>Thích Nhất</em></h2></div>
+      <a class="btn-outline" href="hoa-tang.html">Xem Tất Cả</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img-wrap">
+          <span class="product-badge"><span class="tag">Giảm Giá</span></span>
+          <img src="images/hoa-tang/2.png" alt="Hoa Hồng Thuần Khiết" loading="lazy"/>
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="openOrder('Hoa Hồng Thuần Khiết')">Đặt Ngay</button>
+            <button class="product-action-btn outline" onclick="openDetail('Hoa Hồng Thuần Khiết','images/hoa-tang/2.png','750.000₫','850.000₫','Hoa hồng Âu trắng muốt kết hợp baby breath, gói giấy kraft tinh tế.')">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Hoa Hồng Thuần Khiết</div>
+        <div class="product-subtitle">Hoa Tặng · Hoa Hồng Âu</div>
+        <div class="product-price"><span class="current">750.000₫</span><span class="original">850.000₫</span></div>
+      </div>
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img-wrap">
+          <span class="product-badge"><span class="tag">Giảm Giá</span></span>
+          <img src="images/hoa-le/2.png" alt="Hoa Cưới Ngọt Ngào" loading="lazy"/>
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="openOrder('Hoa Cưới Ngọt Ngào')">Đặt Ngay</button>
+            <button class="product-action-btn outline" onclick="openDetail('Hoa Cưới Ngọt Ngào','images/hoa-le/2.png','1.500.000₫','1.800.000₫','Bó hoa cầm tay cô dâu sang trọng với hoa hồng trắng, peony – phong cách Châu Âu.')">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Hoa Cưới Ngọt Ngào</div>
+        <div class="product-subtitle">Hoa Lễ · Hoa Cô Dâu</div>
+        <div class="product-price"><span class="current">1.500.000₫</span><span class="original">1.800.000₫</span></div>
+      </div>
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img-wrap">
+          <span class="product-badge"><span class="tag sage">Bán Chạy</span></span>
+          <img src="images/hoa-vai/2.png" alt="Hoa Vải Vintage" loading="lazy"/>
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="openOrder('Hoa Vải Vintage')">Đặt Ngay</button>
+            <button class="product-action-btn outline" onclick="openDetail('Hoa Vải Vintage','images/hoa-vai/2.png','450.000₫','','Hoa vải handmade vintage – không héo, bền màu, trang trí nhà và quà tặng tinh tế.')">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Hoa Vải Vintage</div>
+        <div class="product-subtitle">Hoa Vải · Handmade</div>
+        <div class="product-price"><span class="current">450.000₫</span></div>
+      </div>
+      <div class="product-card reveal reveal-delay-4">
+        <div class="product-img-wrap">
+          <span class="product-badge"><span class="tag">Giảm Giá</span></span>
+          <img src="images/hoa-vieng/2.png" alt="Hoa Viếng Trang Nghiêm" loading="lazy"/>
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="openOrder('Hoa Viếng Trang Nghiêm')">Đặt Ngay</button>
+            <button class="product-action-btn outline" onclick="openDetail('Hoa Viếng Trang Nghiêm','images/hoa-vieng/2.png','980.000₫','1.100.000₫','Vòng hoa viếng trắng thanh lịch – tôn nghiêm, trang trọng. Giao hàng kịp thời.')">♡</button>
+          </div>
+        </div>
+        <div class="product-name">Hoa Viếng Trang Nghiêm</div>
+        <div class="product-subtitle">Hoa Viếng · Vòng Hoa</div>
+        <div class="product-price"><span class="current">980.000₫</span><span class="original">1.100.000₫</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<div class="promo-banner">
+  <div class="promo-bg"></div>
+  <div class="promo-deco left">Hoa</div><div class="promo-deco right">Âu</div>
+  <div class="promo-content">
+    <p class="promo-label">✦ Ưu Đãi Đặc Biệt ✦</p>
+    <h2 class="promo-title">Giảm <em>20%</em><br>Đơn Hàng Đầu Tiên</h2>
+    <p class="promo-sub">Nhập mã <strong style="color:var(--gold)">HOAAU20</strong> khi đặt hàng – áp dụng cho tất cả sản phẩm</p>
+    <a class="promo-cta" href="tel:0923317539">📞 Gọi Đặt Hàng Ngay</a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div><p class="section-label">Đánh Giá</p><h2 class="section-title">Khách Hàng<br><em>Nói Gì</em></h2></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars"><span>★★★★★</span></div>
+        <p class="testimonial-text">"Hoa đẹp hơn ảnh rất nhiều! Giao hàng đúng giờ, đóng gói cẩn thận. Người nhận xúc động lắm!"</p>
+        <div class="testimonial-author"><img class="testimonial-img" src="images/hoa-tang/9.png" alt="Minh Anh" loading="lazy"/><div class="author-info"><div class="name">Nguyễn Minh Anh</div><div class="product">Bó Hoa Peony Hồng · ★ 5.0</div></div></div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars"><span>★★★★★</span></div>
+        <p class="testimonial-text">"Đặt hoa viếng, shop phản hồi rất nhanh và giao đúng giờ. Thái độ phục vụ tận tâm, chu đáo."</p>
+        <div class="testimonial-author"><img class="testimonial-img" src="images/hoa-tang/9.png" alt="Tuấn Anh" loading="lazy"/><div class="author-info"><div class="name">Lê Tuấn Anh</div><div class="product">Hoa Viếng Trang Nghiêm · ★ 5.0</div></div></div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="stars"><span>★★★★★</span></div>
+        <p class="testimonial-text">"Hoa vải handmade cực kỳ tinh tế! Mua trang trí nhà rất ưng, sẽ ủng hộ dài dài."</p>
+        <div class="testimonial-author"><img class="testimonial-img" src="images/hoa-tang/10.png" alt="Thu Hà" loading="lazy"/><div class="author-info"><div class="name">Phạm Thu Hà</div><div class="product">Hoa Vải Vintage · ★ 4.9</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="ve-chung-toi">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-stack reveal">
+        <div class="about-img-main"><img src="images/hoa-le/3.png" alt="Xưởng hoa" loading="lazy"/></div>
+        <div class="about-img-second"><img src="images/hoa-le/5.png" alt="Nghệ nhân" loading="lazy"/></div>
+        <div class="about-since"><div class="year">2018</div><div class="since">Thành Lập</div></div>
+      </div>
+      <div class="about-text reveal">
+        <p class="section-label">Về Chúng Tôi</p>
+        <h2>Tạo Ra Từ <em>Tình Yêu</em>,<br>Trao Đi Từ Trái Tim</h2>
+        <p>Bella Flora được thành lập từ niềm đam mê với hoa phong cách Châu Âu – nơi mỗi bó hoa không chỉ đẹp mà còn kể câu chuyện của người tặng và người nhận.</p>
+        <p>Chúng tôi chuyên cung cấp hoa nhập khẩu chất lượng cao: hoa hồng Âu, peony, tulip Hà Lan... cùng hoa vải handmade bền đẹp.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="num">500+</div><div class="label">Khách Hàng</div></div>
+          <div class="stat"><div class="num">6+</div><div class="label">Năm Kinh Nghiệm</div></div>
+          <div class="stat"><div class="num">99%</div><div class="label">Hài Lòng</div></div>
+        </div>
+        <div style="margin-top:36px"><a class="btn-primary" href="#" onclick="openOrder('Tư vấn')"><span>Liên Hệ Tư Vấn</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="container">
+    <div style="text-align:center" class="reveal"><p class="section-label" style="text-align:center">Quy Trình</p><h2 class="section-title">Cách Đặt Hoa<br><em>Đơn Giản</em></h2></div>
+    <div class="steps">
+      <div class="step reveal reveal-delay-1"><div class="step-number"><span>01</span></div><h3>Chọn Hoa</h3><p>Duyệt bộ sưu tập và chọn bó hoa phù hợp với dịp lễ.</p></div>
+      <div class="step reveal reveal-delay-2"><div class="step-number"><span>02</span></div><h3>Liên Hệ Đặt</h3><p>Gọi điện hoặc nhắn Zalo để đặt hoa và thêm điều chỉnh cá nhân.</p></div>
+      <div class="step reveal reveal-delay-3"><div class="step-number"><span>03</span></div><h3>Nhận Hoa Tươi</h3><p>Giao tận nơi trong 3 giờ – tươi, đẹp, đúng hẹn.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:56px" class="reveal"><a class="btn-primary" href="tel:0923317539"><span>📞 092 331 7539</span></a></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Bella<br><em>Flora</em></div>
+        <p>Chuyên hoa Châu Âu cao cấp – hoa tặng, hoa lễ, hoa vải, hoa viếng. Giao hàng trong 3 giờ.</p>
+        <div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 5.18 2 2 0 015.09 3h3.12a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L9.91 10.09a16 16 0 006 6l.46-.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 17.92z"/></svg><a href="tel:0923317539">092 331 7539</a></div>
+        <div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>123 Đường Hoa, Quận 1, TP.HCM</span></div>
+        <div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:xin.chao@hoaauFlora.vn">xin.chao@hoaauFlora.vn</a></div>
+        <div class="social-links" style="margin-top:20px">
+          <a class="social-link" href="https://facebook.com" target="_blank"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a class="social-link" href="https://instagram.com" target="_blank"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a class="social-link" href="https://tiktok.com" target="_blank"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-6.13 6.32 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.72a8.27 8.27 0 004.84 1.55V6.82a4.85 4.85 0 01-1.07-.13z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Danh Mục</h4><ul>
+        <li><a href="hoa-tang.html">Hoa Tặng</a></li>
+        <li><a href="hoa-le.html">Hoa Lễ</a></li>
+        <li><a href="hoa-vai.html">Hoa Vải Handmade</a></li>
+        <li><a href="hoa-vieng.html">Hoa Viếng</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Công Ty</h4><ul>
+        <li><a href="index.html">Trang Chủ</a></li>
+        <li><a href="#ve-chung-toi">Về Chúng Tôi</a></li>
+        <li><a href="#" onclick="openOrder('Giao Hàng')">Giao Hàng</a></li>
+        <li><a href="#" onclick="openOrder('Liên hệ')">Liên Hệ</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Pháp Lý</h4><ul>
+        <li><a href="#">Chính Sách Đổi Trả</a></li>
+        <li><a href="#">Điều Khoản Dịch Vụ</a></li>
+        <li><a href="#">Bảo Mật Thông Tin</a></li>
+      </ul>
+      <div style="margin-top:28px;padding:18px;background:rgba(201,125,110,.12);border-left:2px solid var(--rose)"><p style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--rose);margin-bottom:8px;font-weight:500">Giờ Mở Cửa</p><p style="font-size:13px;color:rgba(250,247,242,.6);font-weight:300;line-height:1.8">T2–T6: 8:00–20:00<br>T7–CN: 8:00–22:00</p></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Bella Flora.</span><div style="display:flex;gap:20px"><a href="#">Chính Sách</a><a href="#">Điều Khoản</a></div><a href="#" style="color:var(--rose)">↑ Lên Đầu</a></div>
+  </div>
+</footer>
+
+<a class="zalo-float" href="https://zalo.me/0923317539" target="_blank" title="Chat Zalo"><svg viewBox="0 0 48 48"><path d="M24 4C13 4 4 13 4 24c0 3.5.9 6.8 2.5 9.7L4 44l10.6-2.4C17.3 43.1 20.6 44 24 44c11 0 20-9 20-20S35 4 24 4zm0 36c-3 0-5.9-.8-8.4-2.3l-.6-.4-6.3 1.4 1.5-6.1-.4-.6A16 16 0 018 24C8 15.2 15.2 8 24 8s16 7.2 16 16-7.2 16-16 16z"/><path d="M33.5 28.3c-.5-.2-2.9-1.4-3.3-1.6-.5-.2-.8-.2-1.1.2-.3.5-1.2 1.6-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-.9.2-.2.5-.5.7-.8.2-.3.3-.5.4-.8.1-.3.1-.6-.1-.8-.2-.2-1.1-2.7-1.5-3.7-.4-.9-.8-.8-1.1-.8h-1c-.3 0-.8.1-1.2.6s-1.6 1.6-1.6 3.8 1.7 4.4 1.9 4.7c.2.3 3.3 5.2 8.1 7.2 4.8 2.1 4.8 1.4 5.7 1.3.9-.1 2.9-1.2 3.3-2.3.4-1.1.4-2.1.3-2.3-.1-.2-.4-.3-.9-.5z"/></svg></a>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal"><div class="modal">
+  <button class="modal-close" onclick="closeOrder()">✕</button>
+  <h2>Đặt <em>Hoa</em></h2>
+  <p class="modal-product-name" id="modalProductName">Vui lòng điền thông tin</p>
+  <div class="form-group"><label>Họ và Tên *</label><input type="text" placeholder="Nguyễn Thị Lan" id="formName"/></div>
+  <div class="form-group"><label>Số Điện Thoại *</label><input type="tel" placeholder="092 331 7539" id="formPhone"/></div>
+  <div class="form-group"><label>Địa Chỉ Giao Hàng</label><input type="text" placeholder="Số nhà, đường, phường, quận..." id="formAddress"/></div>
+  <div class="form-group"><label>Dịp Đặt Hoa</label><select id="formOccasion"><option value="">-- Chọn dịp --</option><option>Sinh nhật</option><option>Kỷ niệm</option><option>Khai trương</option><option>Đám cưới</option><option>Lễ viếng</option><option>Trang trí</option><option>Khác</option></select></div>
+  <div class="form-group"><label>Ghi Chú Thêm</label><textarea placeholder="Màu sắc, thông điệp, giờ giao..." id="formNote"></textarea></div>
+  <button class="form-submit" onclick="submitOrder()">Gửi Đơn Đặt Hoa ✦</button>
+  <p class="form-note">Chúng tôi sẽ gọi lại trong vòng 15 phút</p>
+</div></div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal"><div class="modal">
+  <button class="modal-close" onclick="closeDetail()">✕</button>
+  <img class="modal-img" id="detailImg" src="" alt=""/>
+  <h2 id="detailName"></h2>
+  <div class="modal-price-row"><span class="modal-price" id="detailPrice"></span><span class="modal-price-old" id="detailOldPrice"></span></div>
+  <p style="font-size:14px;color:var(--warm-gray);line-height:1.8;font-weight:300;margin-bottom:28px" id="detailDesc"></p>
+  <button class="form-submit" id="detailOrderBtn">Đặt Hoa Này ✦</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const observer=new IntersectionObserver(e=>e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+function toggleMobile(){const m=document.getElementById('mobileMenu');m.classList.toggle('open');document.body.style.overflow=m.classList.contains('open')?'hidden':'';}
+function openOrder(n){document.getElementById('modalProductName').textContent=n?'Sản phẩm: '+n:'Vui lòng điền thông tin';document.getElementById('orderModal').classList.add('open');document.body.style.overflow='hidden';}
+function closeOrder(){document.getElementById('orderModal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('orderModal').addEventListener('click',function(e){if(e.target===this)closeOrder();});
+function openDetail(name,img,price,oldPrice,desc){document.getElementById('detailName').textContent=name;document.getElementById('detailImg').src=img;document.getElementById('detailPrice').textContent=price;document.getElementById('detailOldPrice').textContent=oldPrice||'';document.getElementById('detailDesc').textContent=desc;document.getElementById('detailOrderBtn').onclick=()=>{closeDetail();openOrder(name);};document.getElementById('detailModal').classList.add('open');document.body.style.overflow='hidden';}
+function closeDetail(){document.getElementById('detailModal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('detailModal').addEventListener('click',function(e){if(e.target===this)closeDetail();});
+function submitOrder(){const n=document.getElementById('formName').value.trim(),p=document.getElementById('formPhone').value.trim();if(!n||!p){showToast('⚠️ Vui lòng điền họ tên và SĐT');return;}closeOrder();showToast('✅ Cảm ơn '+n+'! Chúng tôi sẽ gọi lại trong 15 phút.');['formName','formPhone','formAddress','formNote'].forEach(id=>document.getElementById(id).value='');document.getElementById('formOccasion').value='';}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4000);}
+window.addEventListener('scroll',()=>{document.querySelector('.nav').style.boxShadow=window.scrollY>40?'0 4px 30px rgba(44,31,26,.1)':'none';});
+</script>
+</body>
+</html>

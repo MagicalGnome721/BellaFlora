@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🌸 Quản Lý – Bella Flora</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#FAF7F2;--ivory:#F2EDE4;--rose:#C97D6E;--rose-dark:#A8564A;--espresso:#2C1F1A;--bark:#4A3728;--warm-gray:#9E948A;--sage:#8A9B80;--gold:#C9A96E;--white:#fff;--red:#D94F4F;--green:#5A9B6E;--blue:#4A7BC4;--font-d:'Cormorant Garamond',serif;--font-b:'DM Sans',sans-serif;--sh:0 4px 24px rgba(44,31,26,.09);--shm:0 12px 48px rgba(44,31,26,.14);--tr:all .3s cubic-bezier(.25,.46,.45,.94)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-b);background:#F0EBE3;color:var(--espresso);min-height:100vh}
+button{cursor:pointer;font-family:var(--font-b)}a{text-decoration:none;color:inherit}
+
+/* HEADER */
+.header{background:var(--espresso);padding:0 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;height:60px}
+.header-logo{font-family:var(--font-d);font-size:20px;font-weight:400;color:var(--cream)}.header-logo em{font-style:italic;color:var(--rose)}
+.header-tabs{display:flex;gap:0;height:100%}
+.header-tab{padding:0 24px;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:rgba(250,247,242,.45);border:none;background:none;border-bottom:2px solid transparent;transition:var(--tr);height:100%;display:flex;align-items:center}
+.header-tab.active{color:var(--cream);border-bottom-color:var(--rose)}
+.header-tab:hover{color:var(--cream)}
+.header-preview{display:inline-flex;align-items:center;gap:6px;background:rgba(201,125,110,.2);border:1px solid rgba(201,125,110,.3);color:var(--rose);font-size:11px;padding:6px 14px;border-radius:20px;letter-spacing:.5px}
+
+/* TABS CONTENT */
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* =================== TAB 1: PRODUCTS =================== */
+.products-layout{display:grid;grid-template-columns:360px 1fr;gap:0;min-height:calc(100vh - 60px)}
+
+/* SIDEBAR */
+.sidebar{background:var(--white);border-right:1px solid rgba(44,31,26,.08);padding:28px;overflow-y:auto;max-height:calc(100vh - 60px);position:sticky;top:60px}
+.sidebar-title{font-family:var(--font-d);font-size:26px;font-weight:300;color:var(--espresso);margin-bottom:4px}.sidebar-title em{font-style:italic;color:var(--rose)}
+.sidebar-sub{font-size:12px;color:var(--warm-gray);margin-bottom:24px;font-weight:300;line-height:1.6}
+.editing-banner{display:none;background:rgba(201,125,110,.1);border:1.5px solid var(--rose);padding:12px 14px;margin-bottom:18px;border-radius:2px}
+.editing-banner.show{display:block}
+.editing-banner-text{font-size:12px;color:var(--rose-dark);font-weight:500}
+.cancel-edit{background:none;border:none;color:var(--rose-dark);font-size:11px;text-decoration:underline;padding:0;margin-top:4px;display:block}
+.form-section{margin-bottom:20px}
+.form-section-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.form-section-label::after{content:'';flex:1;height:1px;background:rgba(201,125,110,.2)}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--warm-gray);margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 13px;border:1.5px solid rgba(44,31,26,.12);background:var(--ivory);font-family:var(--font-b);font-size:13px;color:var(--espresso);outline:none;transition:var(--tr);border-radius:2px;appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rose);background:var(--white)}
+.form-group textarea{resize:vertical;min-height:64px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* IMAGE */
+.img-upload-area{border:2px dashed rgba(201,125,110,.35);padding:20px;text-align:center;cursor:pointer;transition:var(--tr);background:var(--ivory);border-radius:2px}
+.img-upload-area:hover,.img-upload-area.dragover{border-color:var(--rose);background:#fdf5f3}
+.img-preview-wrap{position:relative;margin-top:10px;display:none}
+.img-preview{width:100%;height:140px;object-fit:cover;border-radius:2px}
+.img-preview-remove{position:absolute;top:6px;right:6px;background:rgba(44,31,26,.7);color:var(--white);border:none;width:26px;height:26px;border-radius:50%;font-size:13px;display:flex;align-items:center;justify-content:center}
+.img-preview-remove:hover{background:var(--red)}
+.img-divider{text-align:center;font-size:11px;color:var(--warm-gray);margin:8px 0;letter-spacing:1px}
+.imgur-guide{background:rgba(138,155,128,.1);border:1px solid rgba(138,155,128,.3);border-radius:2px;padding:12px;margin-top:8px}
+.imgur-guide-title{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--sage);margin-bottom:6px}
+.imgur-steps{font-size:12px;color:var(--bark);line-height:1.9;font-weight:300}.imgur-steps a{color:var(--sage);font-weight:500}
+/* BADGE */
+.badge-options{display:flex;gap:6px;flex-wrap:wrap}
+.badge-opt{padding:5px 12px;border:1.5px solid rgba(44,31,26,.15);font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr);background:transparent;border-radius:2px}
+.badge-opt.active-none{border-color:var(--espresso);background:var(--espresso);color:var(--white)}
+.badge-opt.active-sale{border-color:var(--rose);background:var(--rose);color:var(--white)}
+.badge-opt.active-hot{border-color:var(--sage);background:var(--sage);color:var(--white)}
+.badge-opt.active-new{border-color:var(--gold);background:var(--gold);color:var(--espresso)}
+/* BUTTONS */
+.btn-add{width:100%;background:var(--espresso);color:var(--cream);border:none;padding:14px;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;transition:var(--tr);margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:2px}
+.btn-add:hover{background:var(--rose)}
+.btn-reset{width:100%;background:transparent;color:var(--warm-gray);border:1.5px solid rgba(44,31,26,.12);padding:10px;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:var(--tr);margin-top:8px;border-radius:2px}
+.btn-reset:hover{border-color:var(--espresso);color:var(--espresso)}
+
+/* MAIN */
+.main{padding:28px;overflow-y:auto}
+.main-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.main-title{font-family:var(--font-d);font-size:28px;font-weight:300;color:var(--espresso)}.main-title em{font-style:italic;color:var(--rose)}
+.product-count{font-size:12px;color:var(--warm-gray);letter-spacing:1px;margin-top:2px}
+.filter-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.filter-tab{padding:6px 16px;border:1.5px solid rgba(44,31,26,.12);font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:var(--tr);background:transparent;border-radius:20px;color:var(--warm-gray)}
+.filter-tab.active,.filter-tab:hover{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.export-bar{background:var(--white);border:1px solid rgba(44,31,26,.08);border-radius:4px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.export-bar-text{font-size:13px;color:var(--bark);font-weight:300}
+.export-bar-text strong{font-weight:600;color:var(--espresso)}
+.btn-generate{background:var(--green);color:var(--white);border:none;padding:10px 20px;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:var(--tr);display:inline-flex;align-items:center;gap:8px;border-radius:2px}
+.btn-generate:hover{background:#4a8a5e}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+/* PRODUCT CARD */
+.product-card{background:var(--white);box-shadow:var(--sh);transition:var(--tr);border-radius:2px;overflow:hidden}
+.product-card:hover{transform:translateY(-3px);box-shadow:var(--shm)}
+.card-img-wrap{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--ivory)}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}.product-card:hover .card-img-wrap img{transform:scale(1.05)}
+.card-badge{position:absolute;top:8px;left:8px;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:2px}
+.card-badge.sale{background:var(--rose);color:var(--white)}.card-badge.hot{background:var(--sage);color:var(--white)}.card-badge.new-b{background:var(--gold);color:var(--espresso)}
+.card-body{padding:14px}
+.card-cat{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);margin-bottom:3px;font-weight:500}
+.card-name{font-family:var(--font-d);font-size:18px;font-weight:400;color:var(--espresso);margin-bottom:3px;line-height:1.2}
+.card-sub{font-size:11px;color:var(--warm-gray);margin-bottom:8px;font-weight:300}
+.card-price{display:flex;align-items:center;gap:8px}.card-price .price{font-family:var(--font-d);font-size:18px;font-weight:400;color:var(--espresso)}.card-price .old{font-size:12px;color:var(--warm-gray);text-decoration:line-through}
+.card-actions{display:flex;gap:0;border-top:1px solid rgba(44,31,26,.06);margin-top:10px}
+.card-btn{flex:1;padding:9px 8px;border:none;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:var(--tr);background:transparent;color:var(--warm-gray)}
+.card-btn:hover{background:var(--ivory)}.card-btn.edit:hover{color:var(--rose)}.card-btn.del:hover{color:var(--red);background:#fff5f5}
+.card-divider{width:1px;background:rgba(44,31,26,.06)}
+.no-products{text-align:center;padding:60px 20px;color:var(--warm-gray);grid-column:1/-1}
+.no-products-icon{font-size:48px;margin-bottom:12px;opacity:.4}
+
+/* =================== CODE MODAL =================== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(44,31,26,.65);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);width:100%;max-width:720px;max-height:88vh;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;animation:modalIn .35s cubic-bezier(.25,.46,.45,.94)}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-header{padding:20px 24px;border-bottom:1px solid rgba(44,31,26,.08);display:flex;align-items:center;justify-content:space-between}
+.modal-header h2{font-family:var(--font-d);font-size:24px;font-weight:300;color:var(--espresso)}.modal-header h2 em{font-style:italic;color:var(--rose)}
+.modal-close{background:none;border:none;font-size:20px;color:var(--warm-gray);transition:color .3s}.modal-close:hover{color:var(--rose)}
+.modal-body{padding:24px;overflow-y:auto;flex:1}
+.page-selector{margin-bottom:20px}
+.page-selector label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:10px}
+.page-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.page-tab{padding:8px 16px;border:1.5px solid rgba(44,31,26,.12);font-size:12px;font-weight:500;letter-spacing:.5px;cursor:pointer;transition:var(--tr);background:transparent;color:var(--warm-gray);border-radius:2px}
+.page-tab.active{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.modal-steps{margin-bottom:16px}
+.modal-step{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.step-num{width:24px;height:24px;background:var(--rose);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;margin-top:1px}
+.step-text{font-size:13px;color:var(--bark);line-height:1.7;font-weight:300}.step-text strong{font-weight:600;color:var(--espresso)}.step-text code{background:var(--ivory);padding:2px 6px;font-family:monospace;font-size:12px;border-radius:2px;color:var(--rose)}
+.code-box{background:#1e1410;border-radius:2px;padding:18px;overflow-x:auto;position:relative}
+.code-box pre{font-family:'Courier New',monospace;font-size:12px;color:#f0e6dd;line-height:1.7;white-space:pre;margin:0}
+.btn-copy{position:absolute;top:10px;right:10px;background:rgba(201,125,110,.25);color:var(--rose);border:1px solid rgba(201,125,110,.4);padding:5px 12px;font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:var(--tr);border-radius:2px}
+.btn-copy:hover{background:var(--rose);color:var(--white)}.btn-copy.copied{background:var(--green);color:var(--white);border-color:var(--green)}
+.modal-footer{padding:16px 24px;border-top:1px solid rgba(44,31,26,.08);display:flex;gap:10px}
+.btn-copy-all{flex:1;background:var(--espresso);color:var(--cream);border:none;padding:12px;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;transition:var(--tr);border-radius:2px}.btn-copy-all:hover{background:var(--rose)}
+.btn-mc{padding:12px 20px;border:1.5px solid rgba(44,31,26,.15);background:transparent;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--warm-gray);transition:var(--tr);border-radius:2px}.btn-mc:hover{border-color:var(--espresso);color:var(--espresso)}
+
+/* =================== TAB 2: GUIDE =================== */
+.guide-layout{max-width:880px;margin:0 auto;padding:48px 24px}
+.guide-hero{text-align:center;margin-bottom:56px}
+.guide-hero h1{font-family:var(--font-d);font-size:48px;font-weight:300;color:var(--espresso);margin-bottom:12px}.guide-hero h1 em{font-style:italic;color:var(--rose)}
+.guide-hero p{font-size:16px;color:var(--warm-gray);font-weight:300;line-height:1.7;max-width:540px;margin:0 auto}
+.guide-section{background:var(--white);border-radius:4px;box-shadow:var(--sh);margin-bottom:24px;overflow:hidden}
+.guide-section-header{padding:20px 28px;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none}
+.guide-section-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.guide-section-icon.pink{background:rgba(201,125,110,.12)}.guide-section-icon.sage{background:rgba(138,155,128,.12)}.guide-section-icon.gold{background:rgba(201,169,110,.12)}.guide-section-icon.blue{background:rgba(74,123,196,.12)}
+.guide-section-title{font-family:var(--font-d);font-size:22px;font-weight:400;color:var(--espresso)}
+.guide-section-sub{font-size:12px;color:var(--warm-gray);margin-top:2px}
+.guide-chevron{margin-left:auto;color:var(--warm-gray);transition:transform .3s;font-size:18px}
+.guide-section.open .guide-chevron{transform:rotate(180deg)}
+.guide-body{display:none;padding:0 28px 28px;border-top:1px solid rgba(44,31,26,.06)}
+.guide-section.open .guide-body{display:block}
+.guide-steps-list{margin-top:20px}
+.guide-step{display:flex;gap:16px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(44,31,26,.05)}
+.guide-step:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.gstep-num{width:32px;height:32px;background:var(--rose);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;margin-top:2px}
+.gstep-content h4{font-size:15px;font-weight:600;color:var(--espresso);margin-bottom:6px}
+.gstep-content p{font-size:13px;color:var(--warm-gray);line-height:1.8;font-weight:300}
+.gstep-content code{display:inline-block;background:var(--ivory);padding:2px 8px;font-family:monospace;font-size:12px;border-radius:2px;color:var(--rose);margin:2px 0}
+.gstep-content .tip{background:rgba(138,155,128,.1);border-left:3px solid var(--sage);padding:10px 14px;margin-top:10px;border-radius:0 2px 2px 0;font-size:12px;color:var(--bark);line-height:1.7}
+.guide-file-list{margin-top:16px;display:grid;gap:8px}
+.guide-file{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--ivory);border-radius:2px;border-left:3px solid var(--rose)}
+.guide-file-name{font-family:monospace;font-size:13px;font-weight:600;color:var(--espresso)}.guide-file-desc{font-size:12px;color:var(--warm-gray);margin-top:2px}
+.guide-note{background:rgba(201,169,110,.12);border:1px solid rgba(201,169,110,.3);border-radius:2px;padding:14px 18px;margin-top:16px;font-size:13px;color:var(--bark);line-height:1.7}
+.guide-note strong{color:var(--espresso)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--espresso);color:var(--cream);padding:14px 20px;font-size:13px;z-index:1000;opacity:0;transform:translateY(14px);transition:all .35s;border-left:3px solid var(--rose);max-width:300px;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:rgba(44,31,26,.12);border-radius:3px}
+
+@media(max-width:900px){.products-layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none;border-right:none;border-bottom:1px solid rgba(44,31,26,.08)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">Bella <em>Flora</em> <span style="font-size:11px;color:rgba(250,247,242,.35);font-family:var(--font-b);font-weight:300;letter-spacing:1px;margin-left:8px">Quản Lý</span></div>
+  <div class="header-tabs">
+    <button class="header-tab active" onclick="switchTab('products',this)">📦 Sản Phẩm</button>
+    <button class="header-tab" onclick="switchTab('guide',this)">📖 Hướng Dẫn</button>
+  </div>
+  <div class="header-preview">🌐 Xem trang web của bạn</div>
+</div>
+
+<!-- TAB 1: PRODUCTS -->
+<div class="tab-content active" id="tab-products">
+<div class="products-layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">Thêm <em>Sản Phẩm</em></div>
+    <p class="sidebar-sub">Điền thông tin → Bấm Thêm → Xuất code → Dán vào GitHub</p>
+    <div class="editing-banner" id="editingBanner">
+      <div class="editing-banner-text">✏️ Đang chỉnh sửa</div>
+      <button class="cancel-edit" onclick="cancelEdit()">✕ Huỷ chỉnh sửa</button>
+    </div>
+    <div class="form-section">
+      <div class="form-section-label">Thông tin cơ bản</div>
+      <div class="form-group"><label>Tên sản phẩm *</label><input type="text" id="fName" placeholder="Vd: Bó Hoa Peony Hồng Phấn"/></div>
+      <div class="form-group"><label>Trang hiển thị (Danh mục)</label>
+        <select id="fCat">
+          <option value="hoa-tang">🎁 Hoa Tặng (hoa-tang.html)</option>
+          <option value="hoa-le">🎊 Hoa Lễ (hoa-le.html)</option>
+          <option value="hoa-vai">🧵 Hoa Vải (hoa-vai.html)</option>
+          <option value="hoa-vieng">🕊️ Hoa Viếng (hoa-vieng.html)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Phụ đề / Loại hoa</label><input type="text" id="fSubtitle" placeholder="Vd: Peony Âu · Nhập khẩu Pháp"/></div>
+      <div class="form-group"><label>Mô tả</label><textarea id="fDesc" placeholder="Đặc điểm, phù hợp dịp nào..."></textarea></div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-label">Giá bán</div>
+      <div class="form-row">
+        <div class="form-group"><label>Giá bán *</label><input type="text" id="fPrice" placeholder="850.000"/></div>
+        <div class="form-group"><label>Giá gốc (nếu giảm)</label><input type="text" id="fOldPrice" placeholder="1.000.000"/></div>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-label">Nhãn</div>
+      <div class="badge-options">
+        <button class="badge-opt active-none" data-badge="none" onclick="selectBadge(this,'none')">Không</button>
+        <button class="badge-opt" data-badge="sale" onclick="selectBadge(this,'sale')">🔴 Giảm Giá</button>
+        <button class="badge-opt" data-badge="hot" onclick="selectBadge(this,'hot')">🟢 Bán Chạy</button>
+        <button class="badge-opt" data-badge="new" onclick="selectBadge(this,'new')">⭐ Mới</button>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-label">Hình ảnh</div>
+      <div class="img-upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="handleDragLeave(event)">
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileSelect(event)"/>
+        <div style="font-size:24px;margin-bottom:6px">📷</div>
+        <div style="font-size:12px;color:var(--warm-gray);font-weight:300"><strong style="color:var(--rose)">Click chọn ảnh</strong> hoặc kéo thả vào đây</div>
+      </div>
+      <div class="img-preview-wrap" id="previewWrap">
+        <img class="img-preview" id="previewImg" src="" alt=""/>
+        <button class="img-preview-remove" onclick="removeImage()">✕</button>
+      </div>
+      <div class="img-divider">— hoặc dùng link ảnh —</div>
+      <div class="form-group"><label>Link ảnh (URL)</label><input type="text" id="fImgUrl" placeholder="https://i.imgur.com/abc123.jpg" oninput="previewFromUrl(this.value)"/></div>
+      <div class="imgur-guide">
+        <div class="imgur-guide-title">📤 Upload ảnh thật lên Imgur (miễn phí)</div>
+        <div class="imgur-steps">1. Vào <a href="https://imgur.com" target="_blank">imgur.com</a> (không cần đăng ký)<br>2. Kéo ảnh hoa vào → chờ upload<br>3. Chuột phải ảnh → <strong>"Copy image address"</strong><br>4. Dán vào ô "Link ảnh" ở trên ✅</div>
+      </div>
+    </div>
+    <button class="btn-add" onclick="addProduct()"><span>✦</span><span id="addBtnText">Thêm Sản Phẩm</span></button>
+    <button class="btn-reset" onclick="resetForm()">Làm Mới Form</button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="main-header">
+      <div><div class="main-title">Sản Phẩm <em>Của Bạn</em></div><div class="product-count" id="productCount"></div></div>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts(this,'all')">Tất cả</button>
+      <button class="filter-tab" onclick="filterProducts(this,'hoa-tang')">🎁 Hoa Tặng</button>
+      <button class="filter-tab" onclick="filterProducts(this,'hoa-le')">🎊 Hoa Lễ</button>
+      <button class="filter-tab" onclick="filterProducts(this,'hoa-vai')">🧵 Hoa Vải</button>
+      <button class="filter-tab" onclick="filterProducts(this,'hoa-vieng')">🕊️ Hoa Viếng</button>
+    </div>
+    <div class="export-bar">
+      <div class="export-bar-text">Khi đã thêm/sửa xong → <strong>Xuất code HTML</strong> → Copy → Dán vào file tương ứng trên GitHub</div>
+      <button class="btn-generate" onclick="openCodeModal()">⚡ Xuất Code HTML</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</div>
+</div>
+
+<!-- TAB 2: GUIDE -->
+<div class="tab-content" id="tab-guide">
+<div class="guide-layout">
+  <div class="guide-hero">
+    <h1>Hướng Dẫn <em>Sử Dụng</em></h1>
+    <p>Tất cả những gì bạn cần biết để quản lý và cập nhật website hoa của mình – không cần biết code.</p>
+  </div>
+
+  <!-- SECTION 1: CẤU TRÚC FILE -->
+  <div class="guide-section open">
+    <div class="guide-section-header" onclick="toggleSection(this)">
+      <div class="guide-section-icon pink">📁</div>
+      <div><div class="guide-section-title">Cấu Trúc File Website</div><div class="guide-section-sub">Bạn sẽ có những file nào và mỗi file dùng để làm gì</div></div>
+      <div class="guide-chevron">▾</div>
+    </div>
+    <div class="guide-body">
+      <div class="guide-file-list">
+        <div class="guide-file"><div><div class="guide-file-name">index.html</div><div class="guide-file-desc">🏠 Trang chủ – Hero, sản phẩm nổi bật, testimonial, giới thiệu</div></div></div>
+        <div class="guide-file"><div><div class="guide-file-name">hoa-tang.html</div><div class="guide-file-desc">🎁 Trang Hoa Tặng – Tất cả sản phẩm hoa tặng sinh nhật, kỷ niệm</div></div></div>
+        <div class="guide-file"><div><div class="guide-file-name">hoa-le.html</div><div class="guide-file-desc">🎊 Trang Hoa Lễ – Hoa cưới, khai trương, sự kiện</div></div></div>
+        <div class="guide-file"><div><div class="guide-file-name">hoa-vai.html</div><div class="guide-file-desc">🧵 Trang Hoa Vải – Hoa handmade, trang trí, quà tặng bền</div></div></div>
+        <div class="guide-file"><div><div class="guide-file-name">hoa-vieng.html</div><div class="guide-file-desc">🕊️ Trang Hoa Viếng – Vòng hoa, lẵng hoa tang lễ</div></div></div>
+        <div class="guide-file" style="border-left-color:var(--gold)"><div><div class="guide-file-name">quan-ly.html</div><div class="guide-file-desc">⚙️ File quản lý này (chỉ bạn dùng, không cần public)</div></div></div>
+      </div>
+      <div class="guide-note"><strong>Quan trọng:</strong> Tất cả 5 file (index + 4 trang danh mục) phải được upload lên cùng một thư mục trên GitHub. Khi bấm vào danh mục trên website, sẽ tự động chuyển sang trang tương ứng.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: THÊM SẢN PHẨM -->
+  <div class="guide-section">
+    <div class="guide-section-header" onclick="toggleSection(this)">
+      <div class="guide-section-icon pink">➕</div>
+      <div><div class="guide-section-title">Thêm Sản Phẩm Mới</div><div class="guide-section-sub">Quy trình 4 bước cực đơn giản, không cần biết code</div></div>
+      <div class="guide-chevron">▾</div>
+    </div>
+    <div class="guide-body">
+      <div class="guide-steps-list">
+        <div class="guide-step"><div class="gstep-num">1</div><div class="gstep-content"><h4>Điền thông tin sản phẩm</h4><p>Chuyển sang tab <strong>"Sản Phẩm"</strong> → Điền tên, chọn danh mục (trang nào sẽ hiển thị), giá, mô tả, upload ảnh.</p><div class="tip">💡 Chọn đúng danh mục rất quan trọng! Hoa tặng → chọn "Hoa Tặng". Hoa cưới → chọn "Hoa Lễ".</div></div></div>
+        <div class="guide-step"><div class="gstep-num">2</div><div class="gstep-content"><h4>Bấm "Thêm Sản Phẩm"</h4><p>Sản phẩm xuất hiện trong lưới bên phải. Bạn có thể thêm nhiều sản phẩm liên tiếp trước khi xuất code.</p></div></div>
+        <div class="guide-step"><div class="gstep-num">3</div><div class="gstep-content"><h4>Xuất Code HTML</h4><p>Bấm nút <strong>"Xuất Code HTML"</strong> → Chọn trang muốn cập nhật (ví dụ: hoa-tang.html) → Bấm <strong>"Copy Tất Cả"</strong>.</p></div></div>
+        <div class="guide-step"><div class="gstep-num">4</div><div class="gstep-content"><h4>Dán vào GitHub</h4><p>Vào GitHub → Mở file tương ứng (vd: <code>hoa-tang.html</code>) → Click ✏️ → Tìm phần <code>&lt;div class="products-grid"&gt;</code> → Xóa toàn bộ các sản phẩm cũ bên trong → Dán code mới vào → Bấm <strong>"Commit changes"</strong>.</p><div class="tip">⏳ Sau 1–2 phút, website tự cập nhật. Reload trang để thấy sản phẩm mới!</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SỬA SẢN PHẨM -->
+  <div class="guide-section">
+    <div class="guide-section-header" onclick="toggleSection(this)">
+      <div class="guide-section-icon sage">✏️</div>
+      <div><div class="guide-section-title">Sửa Sản Phẩm Hiện Có</div><div class="guide-section-sub">Cập nhật tên, giá, ảnh, mô tả của sản phẩm đã có</div></div>
+      <div class="guide-chevron">▾</div>
+    </div>
+    <div class="guide-body">
+      <div class="guide-steps-list">
+        <div class="guide-step"><div class="gstep-num">1</div><div class="gstep-content"><h4>Tìm sản phẩm cần sửa</h4><p>Trong tab "Sản Phẩm", dùng bộ lọc danh mục để tìm nhanh sản phẩm cần chỉnh sửa.</p></div></div>
+        <div class="guide-step"><div class="gstep-num">2</div><div class="gstep-content"><h4>Bấm "✏️ Chỉnh sửa"</h4><p>Form bên trái tự điền sẵn toàn bộ thông tin cũ. Sửa bất kỳ thứ gì bạn muốn thay đổi.</p></div></div>
+        <div class="guide-step"><div class="gstep-num">3</div><div class="gstep-content"><h4>Bấm "Lưu Thay Đổi"</h4><p>Thẻ sản phẩm cập nhật ngay trong lưới bên phải.</p></div></div>
+        <div class="guide-step"><div class="gstep-num">4</div><div class="gstep-content"><h4>Xuất code và cập nhật GitHub</h4><p>Làm tương tự bước 3–4 ở phần "Thêm sản phẩm" bên trên.</p><div class="tip">💡 Mỗi lần bấm "Xuất Code", bạn sẽ thấy code của <strong>tất cả sản phẩm</strong> trong danh mục đó – hãy copy toàn bộ và thay thế nội dung cũ trên GitHub.</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: ẢNH -->
+  <div class="guide-section">
+    <div class="guide-section-header" onclick="toggleSection(this)">
+      <div class="guide-section-icon gold">📸</div>
+      <div><div class="guide-section-title">Upload Ảnh Thật Của Shop</div><div class="guide-section-sub">3 cách để dùng ảnh thật thay cho ảnh mẫu</div></div>
+      <div class="guide-chevron">▾</div>
+    </div>
+    <div class="guide-body">
+      <div class="guide-steps-list">
+        <div class="guide-step"><div class="gstep-num">A</div><div class="gstep-content"><h4>Cách 1: Kéo thả trực tiếp (Dễ nhất)</h4><p>Trong form "Thêm Sản Phẩm", kéo ảnh từ máy tính vào ô upload. Ảnh được nhúng thẳng vào code – không cần link.</p><div class="tip">⚠️ Lưu ý: Nếu ảnh nặng (>2MB), code sẽ rất dài. Nên resize ảnh xuống dưới 800px trước khi upload.</div></div></div>
+        <div class="guide-step"><div class="gstep-num">B</div><div class="gstep-content"><h4>Cách 2: Dùng Imgur (Khuyên dùng)</h4><p>1. Vào <a href="https://imgur.com" target="_blank" style="color:var(--rose)">imgur.com</a> → Kéo ảnh vào<br>2. Chuột phải ảnh → "Copy image address"<br>3. Dán link vào ô "Link ảnh" trong form</p><div class="tip">✅ Tốt nhất vì: ảnh nhẹ, tải nhanh, link không bao giờ hết hạn.</div></div></div>
+        <div class="guide-step"><div class="gstep-num">C</div><div class="gstep-content"><h4>Cách 3: Upload ảnh lên GitHub</h4><p>1. Trong repository GitHub, tạo folder <code>images/</code><br>2. Upload ảnh vào đó<br>3. Click vào ảnh → "Raw" → Copy link<br>4. Dán link vào ô "Link ảnh"</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: THÔNG TIN SHOP -->
+  <div class="guide-section">
+    <div class="guide-section-header" onclick="toggleSection(this)">
+      <div class="guide-section-icon blue">⚙️</div>
+      <div><div class="guide-section-title">Sửa Thông Tin Shop (SĐT, Địa chỉ, Tên)</div><div class="guide-section-sub">Thay đổi trực tiếp trên GitHub bằng tính năng Find & Replace</div></div>
+      <div class="guide-chevron">▾</div>
+    </div>
+    <div class="guide-body">
+      <div class="guide-steps-list">
+        <div class="guide-step"><div class="gstep-num">1</div><div class="gstep-content"><h4>Vào file trên GitHub</h4><p>Mở file cần sửa (ví dụ <code>index.html</code>) → Click ✏️ để chỉnh sửa.</p></div></div>
+        <div class="guide-step"><div class="gstep-num">2</div><div class="gstep-content"><h4>Dùng Ctrl+H để Find & Replace</h4><p>Nhấn <code>Ctrl + H</code> (Windows) hoặc <code>Cmd + H</code> (Mac) trong editor GitHub → Tìm thông tin cũ → Thay bằng thông tin mới.</p><div class="tip">
+          📞 Số điện thoại: Tìm <code>0923317539</code> → Thay số thật<br>
+          📍 Địa chỉ: Tìm <code>123 Đường Hoa, Quận 1</code> → Thay địa chỉ thật<br>
+          📧 Email: Tìm <code>xin.chao@hoaauFlora.vn</code> → Thay email thật<br>
+          🏪 Tên shop: Tìm <code>Bella Flora</code> → Thay tên thật
+        </div></div></div>
+        <div class="guide-step"><div class="gstep-num">3</div><div class="gstep-content"><h4>Lặp lại cho từng file</h4><p>Thực hiện tương tự cho tất cả 5 file (index.html, hoa-tang.html, hoa-le.html, hoa-vai.html, hoa-vieng.html).</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-note" style="margin-top:0"><strong>🆘 Cần thêm tính năng?</strong> Hỏi Claude bất kỳ lúc nào: "Thêm trang liên hệ", "Tích hợp đặt hàng qua Zalo", "Thêm bộ lọc giá"... Claude sẽ viết code và hướng dẫn bạn thêm vào.</div>
+</div>
+</div>
+
+<!-- CODE MODAL -->
+<div class="modal-overlay" id="codeModal">
+  <div class="modal">
+    <div class="modal-header"><h2>Xuất Code <em>HTML</em></h2><button class="modal-close" onclick="closeCodeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="page-selector">
+        <label>Chọn trang cần cập nhật</label>
+        <div class="page-tabs">
+          <button class="page-tab active" onclick="switchPageTab(this,'hoa-tang')">🎁 hoa-tang.html</button>
+          <button class="page-tab" onclick="switchPageTab(this,'hoa-le')">🎊 hoa-le.html</button>
+          <button class="page-tab" onclick="switchPageTab(this,'hoa-vai')">🧵 hoa-vai.html</button>
+          <button class="page-tab" onclick="switchPageTab(this,'hoa-vieng')">🕊️ hoa-vieng.html</button>
+        </div>
+      </div>
+      <div class="modal-steps">
+        <div class="modal-step"><div class="step-num">1</div><div class="step-text">Bấm <strong>"Copy Tất Cả"</strong> bên dưới</div></div>
+        <div class="modal-step"><div class="step-num">2</div><div class="step-text">Vào GitHub → Mở file <strong id="targetFile">hoa-tang.html</strong> → Click ✏️</div></div>
+        <div class="modal-step"><div class="step-num">3</div><div class="step-text">Tìm thẻ <code>&lt;div class="products-grid"&gt;</code> → Xóa các <code>.product-card</code> cũ bên trong → Dán code mới vào</div></div>
+        <div class="modal-step"><div class="step-num">4</div><div class="step-text">Bấm <strong>"Commit changes"</strong> → Chờ 1–2 phút → Xong ✅</div></div>
+      </div>
+      <div class="code-box" id="codeBox">
+        <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copy</button>
+        <pre id="codeOutput">← Chọn trang để xem code</pre>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-copy-all" onclick="copyAll()">⚡ Copy Tất Cả Code</button>
+      <button class="btn-mc" onclick="closeCodeModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+let products = JSON.parse(localStorage.getItem('hoaau_v2') || '[]');
+let selectedBadge = 'none', currentImg = '', editingId = null, currentFilter = 'all', currentPageTab = 'hoa-tang';
+
+if (products.length === 0) {
+  products = [
+    {id:1,name:'Hoa Hồng Thuần Khiết',cat:'hoa-tang',sub:'Hoa Hồng Âu',desc:'Hoa hồng Âu trắng muốt kết hợp baby breath.',price:'750.000',old:'850.000',badge:'sale',img:'https://images.unsplash.com/photo-1490750967868-88df5691166a?w=600&q=80'},
+    {id:2,name:'Bó Hoa Peony Hồng',cat:'hoa-tang',sub:'Peony Âu',desc:'Hoa peony hồng phấn sang trọng.',price:'920.000',old:'',badge:'',img:'https://images.unsplash.com/photo-1533616688419-b6a7c0e3f0e0?w=600&q=80'},
+    {id:3,name:'Hoa Khai Trương Rực Rỡ',cat:'hoa-le',sub:'Lẵng Hoa',desc:'Lẵng hoa khai trương với hoa hướng dương.',price:'1.200.000',old:'',badge:'hot',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'},
+    {id:4,name:'Hoa Cưới Ngọt Ngào',cat:'hoa-le',sub:'Hoa Cô Dâu',desc:'Bó hoa cầm tay cô dâu sang trọng.',price:'1.500.000',old:'1.800.000',badge:'sale',img:'https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?w=600&q=80'},
+    {id:5,name:'Hoa Vải Vintage',cat:'hoa-vai',sub:'Handmade',desc:'Hoa vải phong cách vintage.',price:'450.000',old:'',badge:'hot',img:'https://images.unsplash.com/photo-1527334919515-b8dee906a34b?w=600&q=80'},
+    {id:6,name:'Hoa Viếng Trang Nghiêm',cat:'hoa-vieng',sub:'Vòng Hoa',desc:'Vòng hoa viếng trắng thanh lịch.',price:'980.000',old:'1.100.000',badge:'sale',img:'https://images.unsplash.com/photo-1473973266408-ed4e27abdd47?w=600&q=80'},
+  ];
+  save();
+}
+
+function save(){ localStorage.setItem('hoaau_v2', JSON.stringify(products)); renderProducts(); }
+
+// TABS
+function switchTab(id,el){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.header-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+// GUIDE SECTIONS
+function toggleSection(header){
+  const section = header.parentElement;
+  section.classList.toggle('open');
+}
+
+// BADGE
+function selectBadge(el,badge){
+  document.querySelectorAll('.badge-opt').forEach(b=>b.className='badge-opt');
+  selectedBadge=badge;
+  el.classList.add('active-'+(badge==='new'?'new':badge==='hot'?'hot':badge==='sale'?'sale':'none'));
+}
+
+// IMAGE
+function handleFileSelect(e){const f=e.target.files[0];if(f)readFile(f);}
+function handleDragOver(e){e.preventDefault();document.getElementById('uploadArea').classList.add('dragover');}
+function handleDragLeave(){document.getElementById('uploadArea').classList.remove('dragover');}
+function handleDrop(e){e.preventDefault();document.getElementById('uploadArea').classList.remove('dragover');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))readFile(f);}
+function readFile(f){const r=new FileReader();r.onload=e=>{currentImg=e.target.result;document.getElementById('previewImg').src=currentImg;document.getElementById('previewWrap').style.display='block';document.getElementById('fImgUrl').value='';showToast('✅ Ảnh tải lên thành công!');};r.readAsDataURL(f);}
+function removeImage(){currentImg='';document.getElementById('previewImg').src='';document.getElementById('previewWrap').style.display='none';document.getElementById('fileInput').value='';}
+function previewFromUrl(url){if(url.startsWith('http')){document.getElementById('previewImg').src=url;document.getElementById('previewWrap').style.display='block';currentImg='';}}
+
+// ADD/UPDATE
+function addProduct(){
+  const name=document.getElementById('fName').value.trim();
+  const price=document.getElementById('fPrice').value.trim();
+  const imgUrl=document.getElementById('fImgUrl').value.trim();
+  const img=currentImg||imgUrl||'https://images.unsplash.com/photo-1490750967868-88df5691166a?w=600&q=80';
+  if(!name){showToast('⚠️ Nhập tên sản phẩm!');document.getElementById('fName').focus();return;}
+  if(!price){showToast('⚠️ Nhập giá bán!');document.getElementById('fPrice').focus();return;}
+  const p={id:editingId||Date.now(),name,price,old:document.getElementById('fOldPrice').value.trim(),cat:document.getElementById('fCat').value,sub:document.getElementById('fSubtitle').value.trim(),desc:document.getElementById('fDesc').value.trim(),badge:selectedBadge,img};
+  if(editingId){const i=products.findIndex(x=>x.id===editingId);products[i]=p;showToast('✅ Đã cập nhật!');cancelEdit();}
+  else{products.unshift(p);showToast('🌸 Đã thêm sản phẩm!');resetForm();}
+  save();
+}
+
+// EDIT
+function editProduct(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  editingId=id;
+  document.getElementById('fName').value=p.name;document.getElementById('fPrice').value=p.price;document.getElementById('fOldPrice').value=p.old||'';document.getElementById('fCat').value=p.cat;document.getElementById('fSubtitle').value=p.sub||'';document.getElementById('fDesc').value=p.desc||'';document.getElementById('fImgUrl').value=p.img.startsWith('http')?p.img:'';
+  if(p.img.startsWith('http'))previewFromUrl(p.img);
+  selectBadge(document.querySelector(`[data-badge="${p.badge||'none'}"]`)||document.querySelector('[data-badge="none"]'),p.badge||'none');
+  document.getElementById('addBtnText').textContent='Lưu Thay Đổi';document.getElementById('editingBanner').classList.add('show');
+  document.querySelector('.sidebar').scrollTop=0;showToast('✏️ Chỉnh sửa sản phẩm – hãy sửa rồi bấm Lưu');
+}
+function cancelEdit(){editingId=null;document.getElementById('addBtnText').textContent='Thêm Sản Phẩm';document.getElementById('editingBanner').classList.remove('show');resetForm();}
+
+// DELETE
+function deleteProduct(id){const p=products.find(x=>x.id===id);if(!p||!confirm(`Xoá "${p.name}"?`))return;products=products.filter(x=>x.id!==id);save();showToast('🗑️ Đã xoá');}
+
+// RESET
+function resetForm(){['fName','fPrice','fOldPrice','fSubtitle','fDesc','fImgUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('fCat').value='hoa-tang';removeImage();selectedBadge='none';document.querySelectorAll('.badge-opt').forEach(b=>b.className='badge-opt');document.querySelector('[data-badge="none"]').classList.add('active-none');if(!editingId)document.getElementById('addBtnText').textContent='Thêm Sản Phẩm';}
+
+// FILTER
+function filterProducts(el,cat){currentFilter=cat;document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderProducts();}
+
+// RENDER
+const catLabel={'hoa-tang':'Hoa Tặng','hoa-le':'Hoa Lễ','hoa-vai':'Hoa Vải','hoa-vieng':'Hoa Viếng'};
+function renderProducts(){
+  const grid=document.getElementById('productsGrid');
+  const filtered=currentFilter==='all'?products:products.filter(p=>p.cat===currentFilter);
+  document.getElementById('productCount').textContent=`${products.length} sản phẩm tổng · ${filtered.length} hiển thị`;
+  grid.innerHTML='';
+  if(filtered.length===0){grid.innerHTML='<div class="no-products"><div class="no-products-icon">🌸</div><p style="font-family:var(--font-d);font-size:20px;font-weight:300">Chưa có sản phẩm nào trong danh mục này</p></div>';return;}
+  filtered.forEach(p=>{
+    const badge=p.badge&&p.badge!=='none'?`<div class="card-badge ${p.badge==='sale'?'sale':p.badge==='hot'?'hot':'new-b'}">${p.badge==='sale'?'Giảm Giá':p.badge==='hot'?'Bán Chạy':'Mới'}</div>`:'';
+    const old=p.old?`<span class="old">${p.old}₫</span>`:'';
+    const card=document.createElement('div');card.className='product-card';
+    card.innerHTML=`<div class="card-img-wrap">${badge}<img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1490750967868-88df5691166a?w=400&q=60'"/></div><div class="card-body"><div class="card-cat">${catLabel[p.cat]||p.cat}</div><div class="card-name">${p.name}</div>${p.sub?`<div class="card-sub">${p.sub}</div>`:''}<div class="card-price"><span class="price">${p.price}₫</span>${old}</div></div><div class="card-actions"><button class="card-btn edit" onclick="editProduct(${p.id})">✏️ Sửa</button><div class="card-divider"></div><button class="card-btn del" onclick="deleteProduct(${p.id})">🗑️ Xoá</button></div>`;
+    grid.appendChild(card);
+  });
+}
+
+// CODE GENERATION
+function genCode(p){
+  const delays=['reveal-delay-1','reveal-delay-2','reveal-delay-3','reveal-delay-4'];
+  const d=delays[Math.floor(Math.random()*4)];
+  const badge=p.badge&&p.badge!=='none'?`\n          <span class="product-badge"><span class="tag${p.badge==='hot'?' sage':p.badge==='new'?' gold':''}">${p.badge==='sale'?'Giảm Giá':p.badge==='hot'?'Bán Chạy':'Mới'}</span></span>`:'';
+  const oldP=p.old?`\n    <span class="original">${p.old}₫</span>`:'';
+  const desc=(p.desc||'').replace(/'/g,"\\'");
+  const priceStr=p.price+'₫';
+  const oldStr=p.old?p.old+'₫':'';
+  return `      <div class="product-card reveal ${d}">
+        <div class="product-img-wrap">${badge}
+          <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="openOrder('${p.name}')">Đặt Ngay</button>
+            <button class="product-action-btn outline" onclick="openDetail('${p.name}','${p.img}','${priceStr}','${oldStr}','${desc}')">♡</button>
+          </div>
+        </div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-subtitle">${catLabel[p.cat]||p.cat}${p.sub?' · '+p.sub:''}</div>
+        <div class="product-price">
+          <span class="current">${p.price}₫</span>${oldP}
+        </div>
+      </div>`;
+}
+
+function switchPageTab(el,page){
+  currentPageTab=page;
+  document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const fileNames={'hoa-tang':'hoa-tang.html','hoa-le':'hoa-le.html','hoa-vai':'hoa-vai.html','hoa-vieng':'hoa-vieng.html'};
+  document.getElementById('targetFile').textContent=fileNames[page];
+  updateCodeOutput();
+}
+
+function updateCodeOutput(){
+  const filtered=products.filter(p=>p.cat===currentPageTab);
+  const code=filtered.length>0?filtered.map(p=>genCode(p)).join('\n\n'):'<!-- Chưa có sản phẩm nào trong danh mục này -->';
+  document.getElementById('codeOutput').textContent=code;
+}
+
+function openCodeModal(){
+  updateCodeOutput();
+  document.getElementById('codeModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCodeModal(){document.getElementById('codeModal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('codeModal').addEventListener('click',function(e){if(e.target===this)closeCodeModal();});
+function copyCode(){const t=document.getElementById('codeOutput').textContent;navigator.clipboard.writeText(t).then(()=>{const b=document.getElementById('copyBtn');b.textContent='✓ Đã Copy!';b.classList.add('copied');setTimeout(()=>{b.textContent='Copy';b.classList.remove('copied');},2000);});}
+function copyAll(){const t=document.getElementById('codeOutput').textContent;navigator.clipboard.writeText(t).then(()=>{showToast('✅ Đã copy! Dán vào file .html trên GitHub');closeCodeModal();});}
+
+// TOAST
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),3500);}
+
+renderProducts();
+</script>
+</body>
+</html>
